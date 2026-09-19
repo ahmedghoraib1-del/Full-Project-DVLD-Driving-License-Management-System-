@@ -35,13 +35,13 @@ namespace DVLD.Login
                 if (chkRememberMe.Checked)
                 {
                     //store username and password
-                    clsGlobal.RememberUsernameAndPassword(txtUserName.Text.Trim(), txtPassword.Text.Trim());
+                    clsGlobal.RememberUsernameAndPasswordByRegister(txtUserName.Text.Trim(), txtPassword.Text.Trim());
 
                 }
                 else
                 {
                     //store empty username and password
-                    clsGlobal.RememberUsernameAndPassword("", "");
+                    clsGlobal.RememberUsernameAndPasswordByRegister("", "");
 
                 }
 
@@ -75,7 +75,7 @@ namespace DVLD.Login
 
             string UserName = "", Password = "";
 
-            if (clsGlobal.GetStoredCredential(ref UserName, ref Password))
+            if (clsGlobal.GetStoredCredentialByRegister(ref UserName, ref Password))
             {
                 txtUserName.Text = UserName;
                 txtPassword.Text = Password;

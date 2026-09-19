@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using Microsoft.Win32;
 
 namespace DVLD.Classes
 {
@@ -96,5 +96,55 @@ namespace DVLD.Classes
             }
 
         }
+
+
+        //New Edit (From Course 20)
+        public static bool RememberUsernameAndPasswordByRegister(string Username, string Password)
+        {
+            string keypath = @"HKEY_CURRENT_USER\Software\DVLD";
+            string valueName = "Username and Password";
+            string valueData = Username + "#//#" + Password;
+
+            //this will store the username and password Form Register.
+            try
+            {
+                Registry.SetValue(keypath, valueName, valueData);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}");
+                return false;
+            }
+
+        }
+
+        public static bool GetStoredCredentialByRegister(ref string Username, ref string Password)
+        {
+            string keypath = @"HKEY_CURRENT_USER\Software\DVLD";
+            string valueName = "Username and Password";
+            //this will get the stored username and password and will return true if found and false if not found.
+            try
+            {
+                object valueData = Registry.GetValue(keypath, valueName, null);
+                if (valueData != null)
+                {
+                    string[] result = valueData.ToString().Split(new string[] { "#//#" }, StringSplitOptions.None);
+                    Username = result[0];
+                    Password = result[1];
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred: {ex.Message}");
+                return false;
+            }
+        }
+
     }
 }
