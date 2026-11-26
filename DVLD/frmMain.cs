@@ -156,5 +156,10 @@ namespace DVLD
             frmReleaseDetainedLicense frm = new frmReleaseDetainedLicense();
              frm.ShowDialog();
         }
+
+        private void pictureBox1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
